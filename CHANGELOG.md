@@ -1,5 +1,7 @@
 # Changelog
 
+English | [繁體中文](CHANGELOG.zh-TW.md) | [日本語](CHANGELOG.ja.md)
+
 ## [9.1](https://github.com/andy23512/keybr-cc-extension/releases/tag/9.1)
 
 - Fix CharaChorder Lite layout falling back to CC1 device layout

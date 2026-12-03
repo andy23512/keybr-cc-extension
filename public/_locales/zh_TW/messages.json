@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Keybr CC Extension",
+    "description": "Name of the extension. The product names are kept as they are in every language."
+  },
+  "extShortName": {
+    "message": "Keybr CC Ext",
+    "description": "Short name of the extension."
+  },
+  "extDescription": {
+    "message": "在 Keybr 上顯示 CharaChorder 裝置佈局的非官方瀏覽器擴充功能",
+    "description": "Description of the extension (the store listing text is pasted from README separately)."
+  },
+  "actionTitle": {
+    "message": "開啟選項",
+    "description": "Tooltip of the toolbar icon."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Keybr CC Extension",
+    "description": "Name of the extension. The product names are kept as they are in every language."
+  },
+  "extShortName": {
+    "message": "Keybr CC Ext",
+    "description": "Short name of the extension."
+  },
+  "extDescription": {
+    "message": "Keybr 上に CharaChorder デバイスのレイアウトを表示する非公式のブラウザ拡張機能",
+    "description": "Description of the extension (the store listing text is pasted from README separately)."
+  },
+  "actionTitle": {
+    "message": "オプションを開く",
+    "description": "Tooltip of the toolbar icon."
+  }
+}

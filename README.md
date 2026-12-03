@@ -1,5 +1,7 @@
 # Keybr CC Extension
 
+English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/andy23512/keybr-cc-extension/ci.yml?branch=main&label=CI)](https://github.com/andy23512/keybr-cc-extension/actions/workflows/ci.yml)
 
 ## Publication Status
@@ -24,7 +26,7 @@ An unofficial browser extension that displays the layout of CharaChorder input d
 
 With this extension, users can familiarize themselves with the layouts of CharaChorder input devices directly on Keybr.
 
-After installation, click the extension icon to open an option page, where you can choose a layout type (3D input device or Lite), import a device layout file, choose which device layout to display, toggle the thumb-3 switch, toggle key highlighting, and choose an OS keyboard layout.
+After installation, click the extension icon to open an option page, where you can choose a layout type (3D input device or Lite), import a device layout file, choose which device layout to display, toggle the thumb-3 switch, toggle key highlighting, and choose an OS keyboard layout. The option page is available in English, Traditional Chinese and Japanese: it follows your browser's language by default, and you can change it with the language selector at the top of the page.
 
 Clicking the settings button on the layout enters edit mode, allowing you to adjust its position, size, and transparency by dragging, resizing, and scrolling.
 
