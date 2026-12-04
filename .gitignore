@@ -7,3 +7,4 @@ tmp/
 *.zip
 test-results
 playwright-report
+CLAUDE.md
