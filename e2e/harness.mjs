@@ -9,6 +9,11 @@ export const EXTENSION_ROOT = path.join(here, "..");
 export const DIST = path.join(EXTENSION_ROOT, "dist");
 export const SITE_URL = "https://www.keybr.com/";
 export const SNAPSHOT = path.join(here, "snapshot", "keybr.html");
+// Stylesheets recorded next to the page, keyed by file name. The site rotates
+// its hashed asset URLs on every deploy and serves the retired ones as 404, so
+// leaving them on the network made the "hermetic" suite fail whenever the
+// snapshot's stylesheet had been retired at the edge a runner happened to hit.
+export const SNAPSHOT_ASSETS = path.join(here, "snapshot", "assets");
 export const OVERLAY_ROOT = "#keybr-cc-extension-root";
 
 // The adapter these E2E tests exercise lives in src/site-config.ts. Kept in
@@ -119,8 +124,8 @@ export async function replaySnapshot(context) {
   // network rather than to the next handler, so splitting this across two
   // routes silently sends the document to the live site. One handler avoids
   // the trap: serve the recorded document, drop the site's own scripts so its
-  // SPA cannot tear the snapshot down, and let everything else (styles, fonts)
-  // continue to the network.
+  // SPA cannot tear the snapshot down, and serve recorded stylesheets from
+  // the snapshot, and let everything else (fonts) continue to the network.
   await context.route("https://www.keybr.com/**", (route) => {
     const request = route.request();
     if (request.url() === SITE_URL || request.resourceType() === "document") {
@@ -128,6 +133,19 @@ export async function replaySnapshot(context) {
     }
     if (request.resourceType() === "script") {
       return route.abort();
+    }
+    if (request.resourceType() === "stylesheet") {
+      const recorded = path.join(
+        SNAPSHOT_ASSETS,
+        path.basename(new URL(request.url()).pathname),
+      );
+      if (fs.existsSync(recorded)) {
+        return route.fulfill({
+          status: 200,
+          contentType: "text/css",
+          body: fs.readFileSync(recorded),
+        });
+      }
     }
     return route.continue();
   });
@@ -166,24 +184,7 @@ export async function openOverlay(context) {
  * A highlighted key is the single shape the layout renders at 0.5 opacity;
  * every other highlight shape sits at 0 (hidden) or 1 (plain key).
  */
-export async function readOverlayState(page) {
-  // The overlay's svg can appear before the theme variables resolve, so a
-  // single early read is racy on slow machines. Wait for the semantic
-  // variables to settle; on timeout fall through so the assertions report
-  // exactly which variable stayed empty.
-  await page
-    .waitForFunction(
-      () =>
-        ["frame", "key", "symbol", "pointer"].every(
-          (name) =>
-            getComputedStyle(document.documentElement)
-              .getPropertyValue(`--cc-${name}-color`)
-              .trim() !== "",
-        ),
-      undefined,
-      { timeout: 5000 },
-    )
-    .catch(() => {});
+export function readOverlayState(page) {
   return page.evaluate((overlayRoot) => {
     const root = document.querySelector(overlayRoot);
     const style = getComputedStyle(document.documentElement);
