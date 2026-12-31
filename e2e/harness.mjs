@@ -166,7 +166,24 @@ export async function openOverlay(context) {
  * A highlighted key is the single shape the layout renders at 0.5 opacity;
  * every other highlight shape sits at 0 (hidden) or 1 (plain key).
  */
-export function readOverlayState(page) {
+export async function readOverlayState(page) {
+  // The overlay's svg can appear before the theme variables resolve, so a
+  // single early read is racy on slow machines. Wait for the semantic
+  // variables to settle; on timeout fall through so the assertions report
+  // exactly which variable stayed empty.
+  await page
+    .waitForFunction(
+      () =>
+        ["frame", "key", "symbol", "pointer"].every(
+          (name) =>
+            getComputedStyle(document.documentElement)
+              .getPropertyValue(`--cc-${name}-color`)
+              .trim() !== "",
+        ),
+      undefined,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
   return page.evaluate((overlayRoot) => {
     const root = document.querySelector(overlayRoot);
     const style = getComputedStyle(document.documentElement);
