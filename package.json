@@ -80,6 +80,8 @@
     "webpack-merge": "^5.0.0"
   },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
+    "websocket-driver": "^0.8.0",
     "react-is": "^18.3.1",
     "**/copy-webpack-plugin/serialize-javascript": "^7.1.4",
     "**/firefox-profile/adm-zip": "^0.6.1",
